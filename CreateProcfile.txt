@@ -1,0 +1,2 @@
+web: gunicorn admin_panel:app
+worker: python bot.py

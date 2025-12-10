@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Referral Bot Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: #2c3e50;
+        }
+        .sidebar .nav-link {
+            color: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #34495e;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: #34495e;
+            color: #1abc9c;
+        }
+        .stat-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .stat-card.bg-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .stat-card.bg-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .stat-card.bg-warning { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); }
+        .stat-card.bg-danger { background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="p-3 text-center text-white">
+                    <h4>🤖 Referral Bot</h4>
+                    <small>Admin Panel</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="/admin/">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                    <a class="nav-link" href="/admin/users">
+                        <i class="bi bi-people me-2"></i>Users
+                    </a>
+                    <a class="nav-link" href="/admin/withdrawals">
+                        <i class="bi bi-wallet2 me-2"></i>Withdrawals
+                    </a>
+                    <a class="nav-link" href="/admin/settings">
+                        <i class="bi bi-gear me-2"></i>Settings
+                    </a>
+                    <a class="nav-link" href="/admin/logout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <h3 class="mb-4">📊 Dashboard Overview</h3>
+                
+                <!-- Stats Cards -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card bg-primary">
+                            <h5><i class="bi bi-people"></i> Total Users</h5>
+                            <h2>{{ total_users }}</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-success">
+                            <h5><i class="bi bi-wallet2"></i> Total Withdrawals</h5>
+                            <h2>{{ total_withdrawals }}</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-warning">
+                            <h5><i class="bi bi-clock"></i> Pending</h5>
+                            <h2>{{ pending_withdrawals }}</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-danger">
+                            <h5><i class="bi bi-calendar-day"></i> Today's Referrals</h5>
+                            <h2>{{ today_referrals }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Referrers -->
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>🏆 Top Referrers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>User</th>
+                                                <th>Referrals</th>
+                                                <th>Balance</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for user in top_referrers %}
+                                            <tr>
+                                                <td>{{ loop.index }}</td>
+                                                <td>
+                                                    {{ user.first_name }}
+                                                    {% if user.username %}
+                                                    <br><small>@{{ user.username }}</small>
+                                                    {% endif %}
+                                                </td>
+                                                <td>{{ user.successful_referrals }}</td>
+                                                <td>₹{{ user.wallet_balance }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>⚡ Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="/admin/withdrawals?status=pending" class="btn btn-warning">
+                                        <i class="bi bi-clock"></i> View Pending Withdrawals
+                                    </a>
+                                    <a href="/admin/users" class="btn btn-primary">
+                                        <i class="bi bi-search"></i> Search Users
+                                    </a>
+                                    <a href="/admin/settings" class="btn btn-success">
+                                        <i class="bi bi-gear"></i> Update Settings
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

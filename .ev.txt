@@ -1,0 +1,6 @@
+BOT_TOKEN=8548887584:AAHcgNzEboBrxFheqZiQYjNKPog3ND24v4k
+ADMIN_ID= @GauravMMH
+ADMIN_USERNAME=admin123
+ADMIN_PASSWORD=admin@123
+SECRET_KEY=your_flask_secret_key
+MONGODB_URI=your_mongodb_connection_string

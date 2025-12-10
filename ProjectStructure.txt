@@ -1,0 +1,25 @@
+telegram-referral-bot/
+│
+├── bot.py                 # Main bot file
+├── admin_panel.py         # Flask admin panel
+├── database.py           # Database operations
+├── config.py            # Configuration file
+├── requirements.txt     # Python dependencies
+│
+├── static/              # Admin panel static files
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── script.js
+│
+├── templates/           # Admin panel HTML templates
+│   ├── admin_login.html
+│   ├── dashboard.html
+│   ├── users.html
+│   ├── withdrawals.html
+│   └── settings.html
+│
+├── .env.example        # Environment variables template
+├── Procfile           # For Render deployment
+├── runtime.txt        # Python version
+└── README.md          # Documentation
